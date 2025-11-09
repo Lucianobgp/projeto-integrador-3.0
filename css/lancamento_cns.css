@@ -1,0 +1,219 @@
+/* ============================================================
+   Estilos da tela de consulta de lançamentos
+   Prefixo: consulta-
+============================================================ */
+
+body.consulta-lancamento {
+  background: #f0f2f5;
+}
+
+.main-content.consulta-main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: auto;
+  margin-left: 260px;
+  padding: 20px;
+}
+
+.content-wrapper.consulta-content {
+  max-width: 1400px;
+  width: 100%;
+}
+
+.consulta-card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  background: white;
+  overflow: hidden;
+}
+
+.consulta-card-header {
+  background: #7c3aed;
+  color: #ffd700;
+  border-radius: 15px 15px 0 0;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.consulta-search-box {
+  padding: 1rem;
+  background: rgba(124, 58, 237, 0.07);
+  border-radius: 10px;
+  margin: 1rem;
+}
+
+.consulta-table-responsive {
+  padding: 1rem;
+}
+
+.consulta-table {
+  width: 100%;
+}
+
+.consulta-table thead th {
+  background: #f8f9fa !important;
+  border-bottom: 2px solid #e0e5ec !important;
+  color: #7c3aed !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 1rem;
+}
+
+.consulta-table tbody td {
+  padding: 1rem;
+  border-bottom: 1px solid #e0e5ec;
+  color: #2c3e50;
+}
+
+.consulta-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Valor positivo/negativo */
+.consulta-value-positive {
+  color: #007bff !important; /* azul */
+  font-weight: 600;
+}
+.consulta-value-negative {
+  color: #dc3545 !important; /* vermelho */
+  font-weight: 600;
+}
+
+/* Status (Banco, Cartão, Rec/Pag) com fundo dourado e texto roxo */
+/* Status (Banco, Cartão, Rec/Pag) com fundo dourado simples */
+.consulta-status-vazio {
+  background-color: #6f42c1; /* fundo roxo atrás do texto */
+  color: #ffd700; /* texto dourado */
+  border-radius: 0; /* sem bordas arredondadas */
+  padding: 0; /* sem padding extra */
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline; /* inline simples para texto */
+}
+
+/* Botão pesquisar */
+.btn-pesquisar.consulta-pesquisar {
+  background: #7c3aed !important;
+  color: #ffd700 !important;
+  border: none !important;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-pesquisar.consulta-pesquisar:hover,
+.btn-pesquisar.consulta-pesquisar:focus {
+  background: #ffd700 !important;
+  color: #7c3aed !important;
+}
+
+/* Botões de ação */
+.consulta-btn-action {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  margin: 0 0.2rem;
+  transition: all 0.3s;
+}
+
+/* Toast de mensagens */
+.toast-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+  animation: fadeIn 0.4s ease-in-out;
+}
+.toast-message {
+  background: #7c3aed;
+  color: #ffd700;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  font-weight: 500;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   Responsividade
+============================== */
+
+@media (max-width: 1024px) {
+  .main-content.consulta-main {
+    margin-left: 0;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .consulta-table-responsive {
+    font-size: 0.9rem;
+  }
+  .consulta-btn-action {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  .main-content.consulta-main {
+    padding: 10px 5px;
+  }
+}
+
+/* ==============================
+   PLACEHOLDER – cor personalizada
+============================== */
+.consulta-search-box ::placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.consulta-search-box :-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.consulta-search-box ::-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.consulta-search-box ::-webkit-input-placeholder {
+  color: #7c3aed !important;
+}
+.consulta-search-box ::-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.consulta-search-box :-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+
+/* ============================================================
+   PADRONIZAÇÃO DOS BOTÕES DE AÇÃO (ALTERAR/EXCLUIR)
+============================================================ */
+.consulta-btn-action.btn-outline-primary {
+  background-color: #7c3aed;
+  color: #ffd700;
+  border-color: #7c3aed;
+}
+.consulta-btn-action.btn-outline-primary:hover {
+  background-color: #ffd700;
+  color: #7c3aed;
+  border-color: #ffd700;
+}
+.consulta-btn-action.btn-outline-danger {
+  background-color: #7c3aed;
+  color: #ffd700;
+  border-color: #7c3aed;
+}
+.consulta-btn-action.btn-outline-danger:hover {
+  background-color: #ffd700;
+  color: #7c3aed;
+  border-color: #ffd700;
+}

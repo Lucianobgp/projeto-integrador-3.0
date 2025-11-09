@@ -1,0 +1,212 @@
+/* ============================================================
+   ESTILO GERAL - CADASTRO DE BANCO
+============================================================ */
+
+/* ==============================
+   RESET BÁSICO
+============================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Layout base */
+body,
+body.inserir-banco {
+  background-color: #f9f7ff;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+/* Container principal */
+.main-content,
+.main-content.inserir-banco {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: flex-start; /* alinha ao topo */
+  height: auto; /* deixa o container ocupar só o necessário */
+  padding: 20px; /* Espaçamento padronizado */
+  margin-left: 260px; /* largura do menu lateral */
+}
+
+/* Container do formulário */
+.form-container,
+.form-container.inserir-banco {
+  max-width: 800px;
+  width: 100%;
+  margin: auto; /* garante centralização dentro do main-content */
+}
+
+/* Card */
+.card,
+.card.inserir-banco {
+  border: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
+  background: white;
+}
+
+/* Cabeçalho do card */
+.card-header,
+.card-header.inserir-banco {
+  background: #7c3aed;
+  color: white;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1rem 1.25rem; /* padronizado */
+  min-height: 64px; /* garante altura consistente */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Formulário */
+.form-content {
+  padding: 2rem;
+  background: rgba(124, 58, 237, 0.07);
+  border-radius: 10px;
+  margin: 1.5rem;
+}
+
+.form-control {
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: white;
+  margin-bottom: 1rem;
+}
+
+.form-control:focus {
+  border: none;
+  box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+label.form-label {
+  color: #7c3aed;
+  font-weight: 500;
+}
+
+.section-title {
+  color: #7c3aed;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e5ec;
+}
+
+/* Botões */
+.btn-action {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  margin: 0 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-save {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+
+.btn-save:hover {
+  background: #ffd700;
+  color: #7c3aed;
+}
+
+.btn-outline-secondary {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+
+.btn-outline-secondary:hover {
+  background: #ffd700;
+  color: #7c3aed;
+  border: none;
+}
+
+/* Asterisco vermelho para campos obrigatórios */
+.required-label::before {
+  content: "* ";
+  color: red;
+  font-weight: bold;
+}
+
+/* Legenda de campos obrigatórios */
+.required-note {
+  font-size: 0.9rem;
+  color: #dc3545; /* Vermelho */
+  font-style: italic;
+  text-align: center;
+  display: block; /* Garante que ocupe a linha */
+}
+
+/* ==============================
+   SELECTS DENTRO DO FORM
+============================== */
+.form-column select,
+.form-content select {
+  background-color: white;
+  color: #7c3aed;
+  border: 1px solid #7c3aed;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.form-column select option,
+.form-content select option {
+  background-color: white;
+  color: #7c3aed;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0; /* menu desaparece ou sobrepõe */
+    padding: 15px;
+  }
+
+  /* Em tablets, fazer o formulário ocupar toda a largura lateral disponível
+       e remover margens centralizadoras para usar o espaço lateral completo. */
+  .form-container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0; /* remove centralização horizontal para ocupar todo o espaço */
+    padding: 0 6px; /* pequeno espaçamento lateral para respirar */
+  }
+}
+
+@media (max-width: 768px) {
+  .form-content {
+    margin: 1rem 0;
+    padding: 1.5rem;
+  }
+}
+
+/* ==============================
+   PLACEHOLDER – cor personalizada
+============================== */
+.form-container ::placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-webkit-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}

@@ -1,0 +1,286 @@
+/* ============================================================
+   ESTILO - PLANO (baseado em bandeira.css)
+   Seletores mantêm o sufixo -plano para compatibilidade com a view
+============================================================ */
+
+body.plano-page,
+body.inserir-plano {
+  background-color: #f9f7ff;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.main-content.plano-main,
+.main-content.inserir-plano {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente como em bandeira.css */
+  align-items: flex-start;
+  height: auto;
+  padding: 20px;
+  margin-left: 260px;
+}
+
+.form-container.plano-form,
+.form-container.inserir-plano {
+  max-width: 800px;
+  width: 100%;
+  margin: auto; /* garante centralização dentro do main-content */
+}
+
+.card.plano-card,
+.card.inserir-plano {
+  border: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
+  background: white;
+}
+
+.card-header.plano-header,
+.card-header.inserir-plano {
+  background: #7c3aed;
+  color: white;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1rem 1.25rem;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.form-content.plano-content-box,
+.form-content.inserir-plano {
+  padding: 2rem;
+  background: rgba(124, 58, 237, 0.07);
+  border-radius: 10px;
+  margin: 1.5rem;
+}
+
+.form-control.plano-input,
+.form-control.inserir-plano {
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: white;
+  margin-bottom: 1rem;
+}
+
+.form-control.plano-input:focus,
+.form-control.inserir-plano:focus {
+  border: none;
+  box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+.section-title.plano-section,
+.section-title.inserir-plano {
+  color: #7c3aed;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e5ec;
+}
+
+label.form-label.plano-label,
+label.form-label.inserir-plano {
+  color: #7c3aed;
+  font-weight: 500;
+}
+
+.btn-action.plano-btn,
+.btn-action.inserir-plano {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  margin: 0 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-save.plano-save,
+.btn-save.inserir-plano {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+
+.btn-save.plano-save:hover,
+.btn-save.plano-save:focus,
+.btn-save.inserir-plano:hover,
+.btn-save.inserir-plano:focus {
+  background: #ffd700;
+  color: #7c3aed;
+}
+
+.btn-outline-secondary.plano-outline,
+.btn-outline-secondary.inserir-plano {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+
+.btn-outline-secondary.plano-outline:hover,
+.btn-outline-secondary.plano-outline:focus,
+.btn-outline-secondary.inserir-plano:hover,
+.btn-outline-secondary.inserir-plano:focus {
+  background: #ffd700;
+  color: #7c3aed;
+  border: none;
+}
+
+/* Asterisco vermelho para campos obrigatórios */
+.required-label::before {
+  content: "* ";
+  color: red;
+  font-weight: bold;
+}
+
+/* Legenda de campos obrigatórios */
+.required-note {
+  font-size: 0.9rem;
+  color: #dc3545; /* Vermelho */
+  font-style: italic;
+  text-align: center;
+  display: block; /* Garante que ocupe a linha */
+}
+
+/* SELECTS */
+.form-column.plano-select select,
+.form-column.inserir-plano select,
+.form-content.plano-content-box select,
+.form-content.inserir-plano select {
+  background-color: white;
+  color: #7c3aed;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.form-column.plano-select select option,
+.form-column.inserir-plano select option,
+.form-content.plano-content-box select option,
+.form-content.inserir-plano select option {
+  background-color: white;
+  color: #7c3aed;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1024px) {
+  .main-content.plano-main {
+    margin-left: 0;
+    padding: 15px;
+    justify-content: center;
+  }
+  .form-container.plano-form {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-content.plano-content-box {
+    margin: 1rem 0;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .main-content.plano-main {
+    margin-left: 0 !important;
+    padding: 15px;
+    align-items: stretch;
+  }
+  .form-container.plano-form {
+    max-width: 100%;
+    width: 100%;
+    padding: 0 12px;
+    margin: 0;
+  }
+  .form-content.plano-content-box {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+  .card-header.plano-header {
+    padding: 1rem 1rem;
+    min-height: 56px;
+  }
+  .form-control.plano-input {
+    padding: 0.5rem 0.8rem;
+  }
+  .btn-action.plano-btn {
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 575px) {
+  .main-content.plano-main {
+    margin-left: 0 !important;
+    padding: 15px; /* Padrão de banco.css */
+  }
+  .form-container.plano-form {
+    max-width: 100%;
+    padding: 0 8px;
+  }
+  .form-content.plano-content-box {
+    padding: 0.75rem;
+    margin: 0.75rem 0;
+  }
+  .card-header.plano-header {
+    padding: 0.85rem 0.75rem;
+    min-height: 48px;
+  }
+  .section-title.plano-section {
+    font-size: 1rem;
+  }
+  .form-control.plano-input {
+    font-size: 0.95rem;
+  }
+  .btn-action.plano-btn {
+    width: 100%;
+    margin: 0.35rem 0;
+  }
+  .form-content.plano-content-box .text-center {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .form-content.plano-content-box .text-center .btn-action {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+}
+
+.icon-gold {
+  color: #ffd700;
+}
+.title-gold {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* ==============================
+   PLACEHOLDER – cor personalizada
+============================== */
+.form-container ::placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-webkit-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}

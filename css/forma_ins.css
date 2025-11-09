@@ -1,0 +1,341 @@
+/* ============================================================
+   ESTILO - FORMA (baseado em bandeira.css)
+   Seletores mantêm o sufixo -forma para compatibilidade com a view
+============================================================ */
+
+body.forma-page {
+  background-color: #f9f7ff;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+body.inserir-forma {
+  background-color: #f9f7ff;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.main-content.forma-main {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente como em bandeira.css */
+  align-items: flex-start;
+  height: auto;
+  padding: 20px;
+  margin-left: 260px; /* largura do menu lateral */
+}
+.main-content.inserir-forma {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente como em bandeira.css */
+  align-items: flex-start;
+  height: auto;
+  padding: 20px;
+  margin-left: 260px; /* largura do menu lateral */
+}
+
+.form-container.forma-form {
+  max-width: 800px;
+  width: 100%;
+  margin: auto; /* garante centralização dentro do main-content */
+}
+.form-container.inserir-forma {
+  max-width: 800px;
+  width: 100%;
+  margin: auto; /* garante centralização dentro do main-content */
+}
+
+.card.forma-card {
+  border: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
+  background: white;
+}
+.card.inserir-forma {
+  border: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
+  background: white;
+}
+
+.card-header.forma-header {
+  background: #7c3aed;
+  color: white;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1rem 1.25rem;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.card-header.inserir-forma {
+  background: #7c3aed;
+  color: white;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1rem 1.25rem;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.form-content.forma-content-box {
+  padding: 2rem;
+  background: rgba(124, 58, 237, 0.07);
+  border-radius: 10px;
+  margin: 1.5rem;
+}
+.form-content.inserir-forma {
+  padding: 2rem;
+  background: rgba(124, 58, 237, 0.07);
+  border-radius: 10px;
+  margin: 1.5rem;
+}
+
+.form-control.forma-input {
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: white;
+  margin-bottom: 1rem;
+}
+.form-control.inserir-forma {
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #e0e5ec;
+  background: white;
+  margin-bottom: 1rem;
+}
+
+.form-control.forma-input:focus {
+  border: none;
+  box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+label.form-label.forma-label {
+  color: #7c3aed;
+  font-weight: 500;
+}
+label.form-label.inserir-forma {
+  color: #7c3aed;
+  font-weight: 500;
+}
+
+.section-title.forma-section {
+  color: #7c3aed;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e5ec;
+}
+.section-title.inserir-forma {
+  color: #7c3aed;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e5ec;
+}
+
+.btn-action.forma-btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  margin: 0 0.5rem;
+  transition: all 0.3s;
+}
+.btn-action.inserir-forma {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  margin: 0 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-save.forma-save {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+.btn-save.inserir-forma {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+
+.btn-save.forma-save:hover {
+  background: #ffd700;
+  color: #7c3aed;
+}
+.btn-save.inserir-forma:hover {
+  background: #ffd700;
+  color: #7c3aed;
+}
+
+.btn-outline-secondary.forma-outline,
+.btn-outline-secondary.inserir-forma {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+
+.btn-outline-secondary.forma-outline:hover,
+.btn-outline-secondary.inserir-forma:hover {
+  background: #7c3aed;
+  color: #ffd700;
+  background: #ffd700;
+  color: #7c3aed;
+  border: none;
+}
+
+/* Asterisco vermelho para campos obrigatórios */
+.required-label::before {
+  content: "* ";
+  color: red;
+  font-weight: bold;
+}
+
+/* Legenda de campos obrigatórios */
+.required-note {
+  font-size: 0.9rem;
+  color: #dc3545; /* Vermelho */
+  font-style: italic;
+  text-align: center;
+  display: block; /* Garante que ocupe a linha */
+}
+
+/* SELECTS */
+.form-column.forma-select select,
+.form-content.forma-content-box select {
+  background-color: white;
+  color: #7c3aed;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.form-column.forma-select select option,
+.form-content.forma-content-box select option {
+  background-color: white;
+  color: #7c3aed;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1024px) {
+  .main-content.forma-main {
+    margin-left: 0;
+    padding: 15px;
+    justify-content: center;
+  }
+  .form-container.forma-form {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto; /* centraliza novamente */
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-content.forma-content-box {
+    margin: 1rem 0;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .main-content.forma-main {
+    margin-left: 0 !important;
+    padding: 15px;
+    align-items: stretch;
+  }
+  .form-container.forma-form {
+    max-width: 100%;
+    width: 100%;
+    padding: 0 12px;
+    margin: 0;
+  }
+  .form-content.forma-content-box {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+  .card-header.forma-header {
+    padding: 1rem 1rem;
+    min-height: 56px;
+  }
+  .form-control.forma-input {
+    padding: 0.5rem 0.8rem;
+  }
+  .btn-action.forma-btn {
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 575px) {
+  .main-content.forma-main {
+    margin-left: 0 !important;
+    padding: 15px; /* Padrão de banco.css */
+  }
+  .form-container.forma-form {
+    max-width: 100%;
+    padding: 0 8px;
+  }
+  .form-content.forma-content-box {
+    padding: 0.75rem;
+    margin: 0.75rem 0;
+  }
+  .card-header.forma-header {
+    padding: 0.85rem 0.75rem;
+    min-height: 48px;
+  }
+  .section-title.forma-section {
+    font-size: 1rem;
+  }
+  .form-control.forma-input {
+    font-size: 0.95rem;
+  }
+  .btn-action.forma-btn {
+    width: 100%;
+    margin: 0.35rem 0;
+  }
+  .form-content.forma-content-box .text-center {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .form-content.forma-content-box .text-center .btn-action {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+}
+
+.icon-gold {
+  color: #ffd700;
+}
+.title-gold {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* ==============================
+   PLACEHOLDER – cor personalizada
+============================== */
+.form-container ::placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-webkit-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}

@@ -1,0 +1,319 @@
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px; /* Esconde no mobile */
+  width: 260px;
+  height: 100vh;
+  background-color: #7c3aed;
+  display: flex;
+  flex-direction: column;
+  z-index: 1050;
+  overflow-y: auto;
+  font-family: "Segoe UI", sans-serif;
+  transition: left 0.3s ease;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar-header {
+  text-align: center;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column; /* empilha logo e usuário */
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar-header img {
+  max-width: 120px;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.sidebar-user {
+  color: #ffd700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Links e dropdowns */
+.nav-link,
+.nav-link.btn-link,
+.dropdown-item {
+  color: #ffd700; /* Alterado de branco para dourado */
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  font-weight: normal;
+}
+
+.nav-link:not(.active):hover,
+.nav-link.btn-link:not(.active):hover,
+.dropdown-item:not(.active):hover {
+  background-color: #ffd700;
+  color: #4b0082;
+}
+
+/* Estilo do botão de dropdown quando o submenu está ativo (ativo) */
+.nav-link.btn-link.active {
+  background-color: #6d28d9; /* Roxo um pouco mais claro para destaque */
+  color: #ffd700; /* Mantém a cor do texto dourada */
+}
+
+.drop-arrow {
+  margin-left: 0;
+  margin-right: 0.5rem;
+  color: #ffd700;
+  transition: transform 0.3s ease;
+  float: left;
+}
+
+.dropdown-btn.active .drop-arrow {
+  transform: rotate(-180deg);
+  color: #ffd700; /* Mantém a cor da seta dourada */
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  display: none;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.4rem;
+  margin: 0.25rem 0;
+  background-color: #7c3aed;
+  padding-left: 0.5rem;
+}
+
+.dropdown-menu.show {
+  display: flex;
+}
+
+/* Botão toggle mobile */
+.sidebar-toggle {
+  position: fixed;
+  top: 1.5rem; /* Aumentado de 1rem para 1.5rem */
+  left: 1.5rem; /* Aumentado de 1rem para 1.5rem */
+  z-index: 1100;
+  width: 35px;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: transparent;
+  border: 2px solid #fff; /* Borda branca */
+  border-radius: 5px; /* Cantos arredondados */
+  padding: 5px;
+  cursor: pointer;
+}
+
+.sidebar-toggle .bar {
+  height: 4px;
+  width: 100%;
+  background-color: #fff; /* Barras brancas */
+  border-radius: 2px;
+  transition: background 0.3s ease;
+}
+
+/* Overlay */
+#sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1040;
+}
+
+#sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Scrollbar */
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  .sidebar {
+    left: 0 !important;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  #sidebar-overlay {
+    display: none;
+  }
+}
+/* ============================================================
+   AJUSTE DE POSIÇÃO DO TOGGLE PARA TELAS MENORES
+   Garante que o botão fique na posição correta em todas as páginas.
+============================================================ */
+@media (max-width: 1024px) {
+  .sidebar-toggle {
+    position: fixed !important;
+    top: 20px !important; /* Desce o botão */
+    left: 30px !important; /* Move para a direita */
+    width: 50px !important;
+    height: 50px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 0 !important;
+    z-index: 1100 !important;
+    background: #7c3aed !important;
+    border-radius: 10px !important;
+    border: 2px solid #fff !important; /* Adicionada borda branca */
+  }
+  .sidebar-toggle .bar {
+    display: block !important;
+    width: 28px !important;
+    height: 3px !important;
+    background: #fff !important;
+    border-radius: 2px !important;
+    margin: 0 !important;
+  }
+}
+
+/*
+ * CORREÇÃO: Mantém a cor original do link no menu ao receber foco.
+ * Evita que o link "Sair" fique azul após fechar o modal.
+ */
+.sidebar .nav-link:focus {
+  color: #ffd700; /* Alterado para dourado para consistência */
+  outline: none; /* Remove a borda de foco que pode aparecer */
+  box-shadow: none; /* Remove qualquer sombra de foco do Bootstrap */
+}
+
+/* ============================================================
+   Estilos Globais para Modais
+============================================================ */
+
+.modal-content {
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  border: none;
+  overflow: hidden;
+}
+
+.modal-header {
+  background-color: #7c3aed; /* Roxo principal */
+  color: #ffd700; /* Dourado */
+  border-bottom: none;
+  padding: 1rem 1.25rem;
+}
+
+.modal-header .modal-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.modal-header .btn-close {
+  filter: invert(1) brightness(2);
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 1.5rem;
+  background-color: #fff;
+  color: #2c3e50;
+}
+
+.modal-body .form-label {
+  font-weight: 600;
+  color: #7c3aed;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.modal-body input.form-control,
+.modal-body select.form-select {
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 0.5rem;
+}
+
+.modal-footer {
+  padding: 1rem 1.25rem;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e0e5ec;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.modal-footer .btn {
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s;
+}
+
+/* Estilo para botões de modal (Roxo e Dourado) */
+.modal-body .btn-primary,
+.modal-footer .btn-primary {
+  background-color: #7c3aed;
+  color: #ffd700;
+  border-color: #7c3aed;
+}
+
+.modal-body .btn-primary:hover,
+.modal-body .btn-primary:focus,
+.modal-footer .btn-primary:hover,
+.modal-footer .btn-primary:focus {
+  background-color: #ffd700;
+  color: #7c3aed;
+  border-color: #ffd700;
+}
+
+/* Botão de Cancelar (Dourado com texto roxo) */
+.modal-footer .btn-secondary {
+  background-color: #7c3aed;
+  color: #ffd700;
+  border-color: #7c3aed;
+}
+
+.modal-footer .btn-secondary:hover {
+  background-color: #ffd700;
+  color: #7c3aed;
+  border-color: #ffd700;
+}
+
+/* Botão de Perigo (Excluir/Sair) - Roxo com texto dourado */
+.modal-footer .btn-danger {
+  background-color: #7c3aed;
+  color: #ffd700;
+  border-color: #7c3aed;
+}
+
+.modal-footer .btn-danger:hover {
+  background-color: #ffd700;
+  color: #7c3aed;
+  border-color: #ffd700;
+}

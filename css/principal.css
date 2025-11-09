@@ -1,0 +1,312 @@
+/* ============================================================
+   DASHBOARD - principal.php
+============================================================ */
+
+/* ==============================
+   CONTAINER PRINCIPAL
+============================== */
+.page-dashboard-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 15px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+/* Desktop >= 1025px - sidebar fixo */
+@media (min-width: 1025px) {
+  .page-dashboard-container {
+    width: calc(100% - 260px);
+    margin-left: 260px;
+  }
+}
+
+/* ==============================
+   CONTEÚDO PRINCIPAL
+============================== */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px; /* Padrão de 20px em todas as direções */
+  margin: 0 auto; /* centraliza horizontalmente */
+}
+
+/* ==============================
+   SELECTS FILTROS
+============================== */
+.select-wrapper {
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.select-wrapper > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 260px;
+}
+.select-wrapper label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #fff;
+  text-align: center;
+  -webkit-user-select: none; /* Safari e iOS */
+  -moz-user-select: none;    /* Firefox (antigo, opcional hoje) */
+  -ms-user-select: none;     /* IE 10+ (caso ainda haja suporte) */
+  user-select: none;         /* padrão moderno */
+  width: 100%;
+}
+.select-wrapper select.form-select {
+  width: 100%;
+  max-width: 320px;
+  height: 3.4rem;
+  font-size: 1.15rem;
+  border: 2px solid #7c3aed;
+  border-radius: 0.75rem;
+  background-color: #fff;
+  box-shadow: 0 3px 6px rgba(124, 58, 237, 0.2);
+  padding: 0 1.5rem;
+  cursor: pointer;
+  color: #333;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="none" stroke="%237c3aed" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 1.5rem center;
+  background-size: 1rem;
+  padding-right: 3rem;
+  text-align: center;
+  text-align-last: center;
+}
+
+/* ==============================
+   DASHBOARD CARDS
+============================== */
+.dashboard-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(75, 38, 115, 0.1);
+  padding: 2rem 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+  border: 1px solid #ececec;
+  transition: all 0.3s ease-in-out;
+}
+.dashboard-card h5 {
+  color: #4b2673;
+  font-weight: bold;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #ececec;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(75, 38, 115, 0.1);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* CORES DOS CARDS */
+.card--recebimento {
+  border-left: 5px solid #0d6efd;
+  color: #0d6efd;
+}
+.card--pagamento {
+  border-left: 5px solid #dc3545;
+  color: #dc3545;
+}
+.card--saldo {
+  border-left: 5px solid #198754;
+  color: #198754;
+}
+
+/* ==============================
+   GRÁFICOS RESPONSIVOS
+============================== */
+.grafico-card canvas {
+  width: 100% !important;
+  height: 250px;
+}
+
+/* Tablet (576px - 991px) */
+@media (min-width: 576px) and (max-width: 991px) {
+  #graficoFinanceiro,
+  #graficoSaldoAcumulado {
+    height: 300px;
+  }
+
+  .grafico-direita {
+    width: 100%;
+    max-width: none;
+  }
+
+  .grafico-direita canvas {
+    height: 300px;
+  }
+
+  /* Forçar o cartão da direita a ocupar toda a largura e o canvas a igualar altura */
+  .grafico-direita .dashboard-card {
+    width: 100% !important;
+    max-width: 100% !important; /* sobrescreve inline max-width="700px" */
+    margin: 0 auto !important;
+    padding: 1.5rem !important; /* reduzir padding para ajustar se necessário */
+  }
+  #graficoComposicaoPagamentos {
+    height: 300px !important;
+    width: 100% !important;
+  }
+}
+
+/* Desktop (>=992px) */
+@media (min-width: 992px) {
+  #graficoFinanceiro,
+  #graficoSaldoAcumulado {
+    height: 300px;
+  }
+
+  .grafico-direita canvas {
+    height: 630px;
+    width: 100% !important;
+  }
+}
+
+/* Celular (<=575px) */
+@media (max-width: 575px) {
+  #graficoComposicaoPagamentos {
+    width: 100% !important;
+  }
+
+  .col-lg-6.d-flex .dashboard-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+  }
+
+  .grafico-direita {
+    margin-top: 2rem;
+    width: 100%;
+    max-width: none;
+  }
+
+  .grafico-direita canvas {
+    width: 100% !important;
+  }
+
+  .select-wrapper {
+    flex-direction: column;
+    max-width: 100%;
+    gap: 1rem;
+  }
+  .select-wrapper > div {
+    flex: none;
+    width: 100%;
+  }
+  .select-wrapper select.form-select {
+    max-width: 100%;
+  }
+
+  /* Ajusta o padding do topo para consistência */
+  .main-content {
+    padding: 15px; /* Padrão de banco.css */
+  }
+}
+
+/* ==============================
+   BOTÕES
+============================== */
+.btn-pesquisar {
+  background: #6f42c1 !important;
+  color: #fff !important;
+  border: none !important;
+}
+.btn-pesquisar:hover,
+.btn-pesquisar:focus {
+  background: #ffd600 !important;
+  color: #6f42c1 !important;
+}
+
+/* ==============================
+   RESPONSIVO GERAL SIDEBAR
+============================== */
+@media (max-width: 1024px) {
+  .sidebar-toggle {
+    display: block;
+  }
+  .sidebar,
+  .custom-sidebar {
+    left: -100vw;
+    width: 80vw;
+    max-width: 320px;
+  }
+  .sidebar.active,
+  .custom-sidebar.active {
+    left: 0;
+  }
+  #sidebar-overlay.active {
+    display: block;
+  }
+}
+
+.card-header {
+  background: #7c3aed;
+  color: #ffd700;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1rem 1.25rem; /* padronizado */
+  min-height: 64px; /* garante altura consistente */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Extra-strong fallback to ensure hamburger bars are visible (mobile/tablet only) */
+@media (max-width: 1024px) {
+  .sidebar-toggle,
+  .sidebar-toggle.button,
+  button.sidebar-toggle {
+    /* Propriedades de posicionamento e tamanho */
+    position: fixed !important;
+    top: 24px !important; /* Desce o botão */
+    left: 32px !important; /* Move para a direita */
+    width: 50px !important;
+    height: 50px !important;
+    display: flex !important;
+    z-index: 1100 !important;
+
+    /* Propriedades de aparência */
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 0 !important;
+    background: #7c3aed !important;
+    border-radius: 10px !important;
+    border: 2px solid #fff !important; /* Corrigido para adicionar a borda branca */
+  }
+  .sidebar-toggle .bar {
+    display: block !important;
+    width: 28px !important;
+    height: 3px !important;
+    background: #fff !important;
+    border-radius: 2px !important;
+    margin: 0 !important;
+  }
+}
+
+/* Ajuste de largura para tablets, para igualar com outras telas */
+@media (max-width: 1024px) {
+  .main-content {
+    max-width: 100%;
+    padding: 15px; /* Mantém o padding padronizado para tablets */
+  }
+}

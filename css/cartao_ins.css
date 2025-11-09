@@ -1,0 +1,283 @@
+/* ============================================================
+   ESTILO - CARTÃO (ajustado com base em bandeira.css)
+   Mantém seletores com sufixo -cartao para compatibilidade com as views
+============================================================ */
+
+/* RESET BÁSICO opcional - mantido leve para não conflitar com global */
+/* não redefinimos * para evitar sobrescrever regras gerais */
+
+body.cartao-page {
+  background-color: #f9f7ff;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+body.inserir-cartao {
+  background-color: #f9f7ff;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+/* Conteúdo principal (acompanha layout com sidebar) */
+.main-content.cartao-content {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente como em bandeira.css */
+  align-items: flex-start;
+  height: auto;
+  padding: 20px;
+  margin-left: 260px; /* largura do menu lateral */
+}
+.main-content.inserir-cartao {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente como em bandeira.css */
+  align-items: flex-start;
+  height: auto;
+  padding: 20px;
+  margin-left: 260px; /* largura do menu lateral */
+}
+
+.form-container.cartao-form {
+  max-width: 800px;
+  width: 100%;
+  margin: auto; /* garante centralização dentro do main-content */
+}
+.form-container.inserir-cartao {
+  max-width: 800px;
+  width: 100%;
+  margin: auto; /* garante centralização dentro do main-content */
+}
+
+.card.cartao-card {
+  border: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
+  background: white;
+}
+
+.card-header.cartao-header {
+  background: #7c3aed;
+  color: white;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1rem 1.25rem;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.form-content.cartao-content-box {
+  padding: 2rem;
+  background: rgba(124, 58, 237, 0.07);
+  border-radius: 10px;
+  margin: 1.5rem;
+}
+
+.form-control.cartao-input {
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: white;
+  margin-bottom: 1rem;
+}
+
+.form-control.cartao-input:focus {
+  border: none;
+  box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+label.form-label.cartao-label {
+  color: #7c3aed;
+  font-weight: 500;
+}
+
+.section-title.cartao-section {
+  color: #7c3aed;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e5ec;
+  text-align: left;
+}
+
+.btn-action.cartao-btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  margin: 0 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-save.cartao-save {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+
+.btn-save.cartao-save:hover {
+  background: #ffd700;
+  color: #7c3aed;
+}
+
+.btn-outline-secondary.cartao-outline {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+
+.btn-outline-secondary.cartao-outline:hover {
+  background: #ffd700;
+  color: #7c3aed;
+  border: none;
+}
+
+/* Asterisco vermelho para campos obrigatórios */
+.required-label::before {
+  content: "* ";
+  color: red;
+  font-weight: bold;
+}
+
+/* Legenda de campos obrigatórios */
+.required-note {
+  font-size: 0.9rem;
+  color: #dc3545; /* Vermelho */
+  font-style: italic;
+  text-align: center;
+  display: block; /* Garante que ocupe a linha */
+}
+
+/* SELECTS (estilo coerente com bandeira.css) */
+.form-content .form-select {
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: white;
+  margin-bottom: 1rem;
+  color: #7c3aed; /* Garante a cor do texto roxa */
+}
+
+.form-column.cartao-select select option,
+.form-content.cartao-content-box select option {
+  background-color: white;
+  color: #7c3aed;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1024px) {
+  .main-content.cartao-content {
+    margin-left: 0; /* menu desaparece ou sobrepõe */
+    padding: 15px;
+    justify-content: center; /* volta a centralizar em telas menores */
+  }
+}
+
+@media (max-width: 768px) {
+  .form-content.cartao-content-box {
+    margin: 1rem 0;
+    padding: 1.5rem;
+  }
+}
+
+/* Ajustes para tablet (<= 991px) */
+@media (max-width: 991px) {
+  .main-content.cartao-content {
+    margin-left: 0 !important;
+    padding: 15px;
+    align-items: stretch;
+  }
+  .form-container.cartao-form {
+    max-width: 100%;
+    width: 100%;
+    padding: 0 12px;
+    margin: 0;
+  }
+  .form-content.cartao-content-box {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+  .card-header.cartao-header {
+    padding: 1rem 1rem;
+    min-height: 56px;
+  }
+  .form-control.cartao-input {
+    padding: 0.5rem 0.8rem;
+  }
+  .btn-action.cartao-btn {
+    min-width: 100px;
+  }
+}
+
+/* Ajustes para celular (<= 575px) */
+@media (max-width: 575px) {
+  .main-content.cartao-content {
+    margin-left: 0 !important;
+    padding: 10px;
+  }
+  .form-container.cartao-form {
+    max-width: 100%;
+    padding: 0 8px;
+  }
+  .form-content.cartao-content-box {
+    padding: 0.75rem;
+    margin: 0.75rem 0;
+  }
+  .card-header.cartao-header {
+    padding: 0.85rem 0.75rem;
+    min-height: 48px;
+  }
+  .section-title.cartao-section {
+    font-size: 1rem;
+  }
+  .form-control.cartao-input {
+    font-size: 0.95rem;
+  }
+  .btn-action.cartao-btn {
+    width: 100%;
+    margin: 0.35rem 0;
+  }
+  .form-content.cartao-content-box .text-center {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .form-content.cartao-content-box .text-center .btn-action {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+}
+
+/* small utility classes used in the view */
+.icon-gold {
+  color: #ffd700;
+}
+.title-gold {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* ==============================
+   PLACEHOLDER – cor personalizada
+============================== */
+.form-container ::placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-webkit-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}

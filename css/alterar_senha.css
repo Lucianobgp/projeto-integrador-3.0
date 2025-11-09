@@ -1,0 +1,206 @@
+/* ============================================================
+   ESTILO - ALTERAR SENHA
+   Baseado em consulta-banco.css para consistência visual
+============================================================ */
+
+/* Fundo geral */
+body.bg-light {
+  background: #f0f2f5;
+}
+
+/* Container principal */
+.main-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin-left: 260px; /* Espaço para menu lateral */
+  padding: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0;
+    padding: 15px; /* Mantido para tablets */
+  }
+
+  /* Faz o formulário ocupar a largura total em tablets */
+  .form-container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0 6px; /* Pequeno espaçamento lateral para o conteúdo não colar nas bordas */
+  }
+}
+
+/* Form container */
+.form-container {
+  max-width: 500px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+/* Card base */
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  background: white;
+  overflow: hidden;
+}
+
+/* Cabeçalho do card */
+.card-header {
+  background: #7c3aed;
+  color: #ffd700;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1rem 1.25rem !important;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.card-header h4 span {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.card-header h4 i {
+  color: #ffd700;
+}
+
+/* Área interna do formulário */
+.form-content {
+  padding: 2rem;
+  background: rgba(124, 58, 237, 0.07);
+  border-radius: 10px;
+  margin: 1.5rem;
+}
+
+/* Títulos de seção */
+.section-title {
+  color: #7c3aed;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e5ec;
+}
+
+/* Campos do formulário */
+.form-control {
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: white;
+  transition: all 0.2s;
+}
+
+.form-control:focus {
+  border: none;
+  box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.25);
+}
+
+label.form-label {
+  color: #7c3aed;
+  font-weight: 500;
+}
+
+/* Botões */
+.btn-action {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  margin: 0 0.5rem;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+/* Botão salvar */
+.btn-save {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+.btn-save:hover {
+  background: #ffd700;
+  color: #7c3aed;
+}
+
+/* Botão limpar */
+.btn-outline-secondary {
+  background: #7c3aed;
+  color: #ffd700;
+  border: none;
+}
+.btn-outline-secondary:hover {
+  background: #ffd700;
+  color: #7c3aed;
+  border: none;
+}
+
+/* Alertas */
+.alert {
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 500;
+  margin: 1rem;
+}
+
+/* Ajuste para dispositivos menores */
+@media (max-width: 768px) {
+  .main-content {
+    /* Adiciona um pequeno espaçamento lateral no celular */
+    padding: 15px 10px;
+  }
+  .form-content {
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+  .btn-action {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Asterisco vermelho para campos obrigatórios */
+.required-label::before {
+  content: "* ";
+  color: red;
+  font-weight: bold;
+}
+
+/* Legenda de campos obrigatórios */
+.required-note {
+  font-size: 0.9rem;
+  color: #dc3545; /* Vermelho */
+  font-style: italic;
+  text-align: center;
+  display: block; /* Garante que ocupe a linha */
+}
+
+/* ==============================
+   PLACEHOLDER – cor personalizada
+============================== */
+.form-container ::placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-ms-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-webkit-input-placeholder {
+  color: #7c3aed !important;
+}
+.form-container ::-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
+.form-container :-moz-placeholder {
+  color: #7c3aed !important;
+  opacity: 1;
+}
